@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shipfolio"
+version = "0.1.0"
+description = "Honest, evidence-backed project summaries from your own git history"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Areeba Fatima" }]
+keywords = ["git", "resume", "portfolio", "cli", "developer-tools"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/areebaf29/shipfolio"
+
+[project.scripts]
+shipfolio = "shipfolio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shipfolio*"]
