@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Honest, evidence-backed project summaries from your own git history"
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Areeba Fatima" }]
 keywords = ["git", "resume", "portfolio", "cli", "developer-tools"]
 classifiers = [
