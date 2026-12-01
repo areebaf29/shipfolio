@@ -31,7 +31,7 @@ and file tree actually record** - and names the source of every number.
 
 ## Install
 
-Requires Python 3.9+ and the `git` binary. No other dependencies.
+Requires Python 3.10+ and the `git` binary. No other dependencies.
 
 ```bash
 git clone https://github.com/areebaf29/shipfolio.git
