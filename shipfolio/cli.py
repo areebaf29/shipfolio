@@ -80,6 +80,11 @@ def main(argv: list[str] | None = None) -> int:
         print("shipfolio: --max-commits must be a positive integer", file=sys.stderr)
         return 2
 
+    if args.max_bullets < 1:
+        # Without this a cap of 0 silently prints no contribution lines at all.
+        print("shipfolio: --max-bullets must be a positive integer", file=sys.stderr)
+        return 2
+
     try:
         repo = ensure_repo(Path(args.repo))
         commits = read_commits(repo, max_count=args.max_commits)
