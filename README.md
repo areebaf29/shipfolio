@@ -125,7 +125,7 @@ Rerun with --author <your-commit-email> to see commits recorded under one identi
 ## Development
 
 ```bash
-python -m pytest -q   # 40 tests, run against throwaway git repos
+python -m pytest -q   # 45 tests, run against throwaway git repos
 ```
 
 The test suite covers merge exclusion, bot filtering, reverts, literal
