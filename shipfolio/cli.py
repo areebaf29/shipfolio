@@ -48,9 +48,14 @@ def _print_facts(facts, as_json: bool, ambiguous: list[str] | None = None) -> No
     print(f"Docs/CI:     README={'yes' if facts.has_readme else 'no'}, "
           f"CI={'yes' if facts.has_ci else 'no'}, license={'yes' if facts.has_license else 'no'}")
     if facts.author:
+        # A share of zero human commits is not 0% or None%: it is undefined,
+        # and printing either reads as a measured number.
+        share = (f"{facts.author_share_pct}% of human commits in window"
+                 if facts.author_share_pct is not None else "no human commits in window")
+        window = (f"{facts.author_first_date} to {facts.author_last_date}"
+                  if facts.author_first_date else "no commits in window")
         print(f"Identity {facts.author}: {facts.author_commits} commits "
-              f"({facts.author_share_pct}% of human commits in window), "
-              f"{facts.author_first_date} to {facts.author_last_date} "
+              f"({share}), {window} "
               f"(commit metadata, not verified identity)")
 
 
