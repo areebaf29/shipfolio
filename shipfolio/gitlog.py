@@ -154,7 +154,8 @@ def read_commits(repo: Path, max_count: int = 20000) -> list[Commit]:
     out = _run_git(repo, args)
     commits: list[Commit] = []
     for line in out.splitlines():
-        parts = line.split("\x1f")
+        # maxsplit: a subject that itself contains the unit separator keeps its text
+        parts = line.split("\x1f", 4)
         if len(parts) != 5:
             continue
         sha, name, email, date, subject = parts
