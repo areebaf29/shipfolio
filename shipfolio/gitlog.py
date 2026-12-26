@@ -74,6 +74,7 @@ def _run_git(repo: Path, args: list[str]) -> str:
             ["git", "-C", str(repo), *args],
             capture_output=True,
             text=True,
+            errors="replace",  # commit metadata is bytes; invalid UTF-8 must not crash a scan
             check=False,
         )
     except FileNotFoundError as exc:
