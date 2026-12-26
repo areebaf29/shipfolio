@@ -39,8 +39,13 @@ def is_bot(name: str, email: str) -> bool:
     return bool(BOT_RE.search(name) or BOT_RE.search(email))
 
 
+# git writes 'Revert "<subject>"'. A commit that merely starts with the letters
+# (past tense "reverted the parser", or a name like "revert-config") is not one.
+REVERT_RE = re.compile(r"^revert\b\s*[\"'=:]|^revert$", re.I)
+
+
 def is_revert(subject: str) -> bool:
-    return subject.strip().lower().startswith("revert")
+    return bool(REVERT_RE.match(subject.strip()))
 
 
 @dataclass
