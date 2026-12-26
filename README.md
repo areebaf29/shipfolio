@@ -125,13 +125,15 @@ Rerun with --author <your-commit-email> to see commits recorded under one identi
 ## Development
 
 ```bash
-python -m pytest -q   # 45 tests, run against throwaway git repos
+python -m pytest -q   # 51 tests, run against throwaway git repos
 ```
 
 The test suite covers merge exclusion, bot filtering, reverts, literal
 author matching and ambiguity, control-character sanitization, Markdown
 escaping, symlink and `..` path refusal, read-size caps, newline filenames,
-history truncation, binary/large trees, and untrusted hooks/config.
+history truncation, binary/large trees, untrusted hooks/config, non-UTF-8
+commit metadata, subjects that contain the log field separator, and revert names
+that only look like reverts.
 Issues and pull requests are welcome.
 
 ## License
