@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from shipfolio.cli import main  # noqa: E402
 from shipfolio.facts import build_facts  # noqa: E402
 from shipfolio.gitlog import is_revert, read_commits  # noqa: E402
+from shipfolio.report import project_summary  # noqa: E402
 
 from test_shipfolio import BOT, ME, commit, git  # noqa: E402
 
@@ -82,3 +83,26 @@ def test_past_tense_commit_is_not_counted_as_a_revert(git_repo):
            date="2026-03-02T10:00:00")
     f = build_facts(git_repo, read_commits(git_repo))
     assert f.reverts == 1
+
+
+def test_a_capped_test_file_read_is_stated_in_the_summary(git_repo, monkeypatch):
+    """The static test count reads at most a fixed number of files. When the
+    repository has more, the summary has to say the count is partial."""
+    import shipfolio.facts as facts_module
+
+    for i in range(3):
+        commit(git_repo, f"tests/test_{i}.py", "def test_x():\n    pass\n", f"test: {i}")
+    monkeypatch.setattr(facts_module, "TEST_FILE_READ_CAP", 1)
+    f = facts_module.build_facts(git_repo, read_commits(git_repo))
+    assert f.test_files == 3
+    assert f.test_functions == 1
+    assert "only the first 1 test files" in f.evidence["test_count_method"]
+    summary = " ".join(project_summary(f))
+    assert "only the first files were read" in summary
+
+
+def test_a_repository_under_the_cap_gets_no_caveat(git_repo):
+    commit(git_repo, "tests/test_one.py", "def test_x():\n    pass\n", "test: one")
+    f = build_facts(git_repo, read_commits(git_repo))
+    assert "only the first" not in f.evidence["test_count_method"]
+    assert "only the first" not in " ".join(project_summary(f))
