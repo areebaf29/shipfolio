@@ -48,9 +48,11 @@ def project_summary(f: Facts) -> list[str]:
         parts.append(f"Bot accounts (excluded from author counts): {', '.join(f.bot_authors)}.")
     if f.test_functions:
         fw = f" ({f.test_framework})" if f.test_framework else ""
+        counted = f.evidence.get("test_count_method", "")
+        scope = " (only the first files were read)" if "only the first" in counted else ""
         parts.append(
             f"The repository contains {_plural(f.test_functions, 'test definition')}{fw} "
-            f"in {_plural(f.test_files, 'file')} (static count, not a test run)."
+            f"in {_plural(f.test_files, 'file')} (static count, not a test run{scope})."
         )
     quality = []
     if f.has_readme:
