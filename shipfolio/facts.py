@@ -45,6 +45,9 @@ TEST_FILE_RE = re.compile(
     r"(^|/)(test_[^/]*\.py|[^/]*_test\.py|[^/]*\.test\.(js|ts|jsx|tsx)|[^/]*\.spec\.(js|ts|jsx|tsx))$"
 )
 TEST_FUNC_RE = re.compile(r"^\s*def\s+(test_\w+)", re.M)
+# Reading every test file in a huge repo is not worth it, so the static count
+# stops here and says so when it does.
+TEST_FILE_READ_CAP = 200
 JS_TEST_RE = re.compile(r"\b(it|test)\(\s*['\"]")
 
 
@@ -168,7 +171,7 @@ def build_facts(
 
     test_files = [f for f in files if TEST_FILE_RE.search(f)]
     test_functions = 0
-    for f in test_files[:200]:
+    for f in test_files[:TEST_FILE_READ_CAP]:
         text = read_file(repo, f)
         if f.endswith(".py"):
             test_functions += len(TEST_FUNC_RE.findall(text))
@@ -218,7 +221,10 @@ def build_facts(
             "commit_count": "non-merge commits from git log; merge commits excluded",
             "language_method": "file-count over git ls-files (not byte size)",
             "feature_topics": "feat: commit subjects - author claims, not verified features",
-            "test_count_method": "static count of test functions in test files (no test run)",
+            "test_count_method": (
+                "static count of test functions in test files (no test run)"
+                + (f"; only the first {TEST_FILE_READ_CAP} test files were read"
+                   if len(test_files) > TEST_FILE_READ_CAP else "")),
         },
     )
 
