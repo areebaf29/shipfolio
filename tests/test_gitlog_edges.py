@@ -14,12 +14,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shipfolio.cli import main  # noqa: E402
 from shipfolio.facts import build_facts  # noqa: E402
 from shipfolio.gitlog import is_revert, read_commits  # noqa: E402
 from shipfolio.report import project_summary  # noqa: E402
 
-from test_shipfolio import BOT, ME, commit, git  # noqa: E402
+from test_shipfolio import commit, git  # noqa: E402
 
 
 @pytest.fixture
