@@ -21,7 +21,7 @@ from shipfolio.gitlog import (  # noqa: E402
     read_commits,
     read_file,
 )
-from shipfolio.report import contribution_facts, project_summary  # noqa: E402
+from shipfolio.report import project_summary  # noqa: E402
 
 ME = ("A Dev", "adev@example.com")
 OTHER = ("Other Dev", "other@example.com")
