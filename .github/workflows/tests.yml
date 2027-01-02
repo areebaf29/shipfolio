@@ -16,7 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install pytest ruff
+      - run: pip install pytest ruff pytest-cov
       - name: Lint
         run: python -m ruff check --select F .
-      - run: python -m pytest -q
+      - name: Run the tests with coverage
+        run: python -m pytest -q --cov=shipfolio --cov-fail-under=95
